@@ -1,0 +1,688 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puerto Rico SC2017</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: caloroso e acolhedor, como um clube de jogos que convida para a mesa.
+   IDEA: o diário de bordo de um porto caribenho: avisos no cais, quadro de cargas, livro de regras.
+   PICTURE: a cena realista do porto, de ponta a ponta, abrindo o site.
+   COLOUR and TYPE: mar turquesa-escuro dominante, areia clara, telhado terracota como acento; Alegreya + Alegreya Sans.
+   LAYOUT: faixas largas alternando mar e areia; conteúdo até 1180px; menu que rola de lado no celular. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF8EC,#0C1719);--ink:light-dark(#1D2B2D,#EDE4D3);--soft:light-dark(#4F5E5F,#B4BDB6);
+--card:light-dark(#FFFFFF,#132629);--line:light-dark(#E6D9C0,#26403F);
+--sea:#0D5C63;--sea2:#0A474D;--roof:light-dark(#A8461F,#E07A4E);--gold:#E8B44F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:22px}
+p{margin:0}a{color:var(--roof)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.sea{background:var(--sea);color:#F5EEDF}.sea a{color:var(--gold)}.sea .soft{color:#C9DAD6}
+.soft{color:var(--soft)}
+.lead{font-size:19px;max-width:62ch;margin-top:12px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--sea2);color:#F5EEDF;display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);min-height:60px}
+.brand{flex:none;font-family:Alegreya,serif;font-weight:800;font-size:21px;white-space:nowrap;color:#F5EEDF;text-decoration:none}
+.brand span{color:var(--gold)}
+.scroll{overflow-x:auto;display:flex;gap:4px;scrollbar-width:none}
+nav .scroll{flex:1}.scroll a{flex:none}
+nav .scroll a{color:#E4EEEA;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:16px}
+nav .scroll a:hover,nav .scroll a:focus-visible{background:rgba(255,255,255,.12)}
+/* o menu fica preso à barra (nav), não à faixa que rola, para não ser cortado */
+.dd{position:static;flex:none;display:flex}
+.ddm{display:none;position:absolute;top:100%;left:0;flex-direction:column;gap:2px;background:var(--sea2);border-radius:0 0 12px 12px;padding:8px;min-width:210px;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:6}
+.dd.open .ddm{display:flex}
+.ddm a{white-space:nowrap}
+.dd2,.dd3{position:relative;display:flex;flex-direction:column}
+.dd3:hover .ddm2,.dd3:focus-within .ddm2{display:flex}
+.anos{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.anos .lbl{font-size:15px;color:#C9DAD6;margin-right:4px}
+.ddm2{display:none;position:absolute;left:100%;top:0;flex-direction:column;gap:2px;background:var(--sea2);border-radius:12px;padding:8px;min-width:170px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.dd2:hover .ddm2,.dd2:focus-within .ddm2,.dd2.open .ddm2{display:flex}
+@media(max-width:700px){.ddm2{position:static;box-shadow:none;padding:0 0 0 14px;min-width:0}}
+.rktabs{display:flex;gap:8px;margin-top:18px}
+.mlist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.mlist li{display:flex;gap:10px;align-items:center}
+.mp{font-family:Alegreya,serif;font-weight:800;width:34px;flex:none}
+.mlist li.q .mp{color:var(--gold)}
+.badge{margin-left:auto;font-size:13px;font-weight:700;background:var(--gold);color:#1D2B2D;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.card.final{border:2px solid var(--gold)}
+.apg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;margin-top:26px}
+.ap{display:flex;flex-direction:column;gap:10px}
+.ap .logo{height:220px;background:#FFFFFF;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:6px}
+.ap .logo img{width:100%;height:100%;object-fit:contain}
+.ap .logo span{font-family:Alegreya,serif;font-weight:800;font-size:26px;color:#1D2B2D;text-align:center}
+/* hero */
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;padding:0 max(5vw,16px) clamp(28px,5vw,56px);color:#FFF6E6}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to bottom,rgba(8,24,27,0),rgba(8,24,27,.55))}
+.hero .box{position:relative;z-index:1;max-width:620px;background:rgba(8,30,34,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1px solid rgba(255,246,230,.18);border-radius:22px;padding:clamp(22px,3vw,34px)}
+.hero h1{font-size:clamp(34px,5vw,52px);color:#FFF6E6}
+.hero p{margin-top:10px;font-size:19px;color:#F1E6D2}
+.next{margin-top:16px;font-size:16px;color:#F1E6D2}.next b{color:var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:999px;font:700 16px "Alegreya Sans",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.main{background:var(--gold);color:#1D2B2D}.btn.ghost{border-color:rgba(255,246,230,.6);color:#FFF6E6;background:transparent}
+.btn.dark{background:var(--sea);color:#FFF6E6}.btn.line{border-color:var(--line);background:var(--card);color:var(--ink)}
+.btn.small{min-height:40px;padding:6px 14px;font-size:15px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* eventos */
+.events{display:grid;gap:14px;margin-top:28px}
+.ev{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.ev .d{font-family:Alegreya,serif;text-align:center;border-right:1px solid var(--line);padding-right:16px}
+.ev .d b{display:block;font-size:44px;line-height:1;color:var(--sea)}.ev .d span{font-size:15px;text-transform:capitalize;color:var(--soft)}
+.ev .meta{font-size:15px;color:var(--soft);margin-top:4px}
+.empty{margin-top:24px;padding:22px;border:2px dashed var(--line);border-radius:16px;color:var(--soft)}
+.sea .empty{border-color:rgba(245,238,223,.3);color:#C9DAD6}
+/* ranking */
+table{width:100%;border-collapse:collapse;margin-top:26px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid rgba(245,238,223,.18)}
+th{font-size:14px;font-weight:700;color:#C9DAD6}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{font-family:Alegreya,serif;font-weight:800;font-size:22px;width:56px}
+tr.top .pos{color:var(--gold)}
+.pts{font-weight:700;font-size:19px}
+.sm{display:none}
+.tw{overflow-x:auto;margin-top:26px}.tw table{margin-top:0}.rk td:nth-child(2){white-space:nowrap}
+/* inscrição */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(24px,4vw,56px);align-items:start}
+form{display:grid;gap:14px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px "Alegreya Sans",sans-serif;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.check{display:flex;gap:10px;align-items:center;font-weight:500}.check input{width:22px;min-height:22px}
+.note{font-size:15px;color:var(--soft)}
+.ok{background:var(--card);border:1px solid var(--line);border-left:0;border-radius:16px;padding:18px}
+.steps{display:grid;gap:12px;margin-top:20px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);font-family:Alegreya,serif;font-weight:800;font-size:20px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--sea);color:#FFF6E6}
+/* galeria */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding-bottom:8px}
+.gal figure{flex:0 0 min(78vw,380px);scroll-snap-align:start;margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal figcaption{padding:10px 14px;font-size:15px;color:var(--soft)}
+.galnav{display:flex;gap:8px;margin-top:12px}
+.gal img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,15,17,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:56px 16px 20px}
+.lb img{max-width:100%;max-height:calc(100vh - 130px);object-fit:contain;border-radius:8px}
+.lb p{color:#F1E6D2;font-size:16px;text-align:center;margin:0}
+.lb .x{position:absolute;top:12px;right:12px}
+.lb .lbnav{display:flex;gap:10px}
+/* regras */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sea .card{background:rgba(255,255,255,.06);border-color:rgba(245,238,223,.18)}
+.card h3{margin-bottom:6px}.card p{font-size:16px}
+.card .tag{font-size:14px;font-weight:700;color:var(--roof);margin-top:10px}
+.sea .card .tag{color:var(--gold)}
+.setup th,.setup td{border-bottom:1px solid var(--line)}.setup th{color:var(--soft)}
+.prices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.prices div{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-size:15px}
+.prices b{display:block;font-family:Alegreya,serif;font-size:24px;color:var(--sea)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-top:10px}
+summary{cursor:pointer;font-family:Alegreya,serif;font-weight:700;font-size:20px;padding:12px 0;min-height:44px}
+details ol,details ul{margin:0 0 14px;padding-left:22px}details li{margin:4px 0}
+.regtabs{flex-wrap:wrap;margin-bottom:6px}
+.draft{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;background:var(--gold);color:#1D2B2D;padding:4px 12px;border-radius:999px}
+/* admin */
+#admin{display:none;border-top:6px solid var(--roof)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px}
+.panel h3{margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.row>label{flex:1 1 170px}
+.adm th,.adm td{border-bottom:1px solid var(--line);padding:8px 6px}.adm th{color:var(--soft)}
+.adm input{min-height:40px;padding:6px 8px}.adm td.n input{width:74px;text-align:right}
+.status{font-size:15px;color:var(--soft);margin-top:10px;min-height:22px}
+footer{background:var(--sea2);color:#C9DAD6;padding:32px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media(max-width:600px){.ev{grid-template-columns:76px minmax(0,1fr);gap:14px;padding:16px}.ev .d b{font-size:34px}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;gap:12px;border:0;padding:3px 0;text-align:start}.stack td::before{font:400 14px/1.6 "Alegreya Sans",system-ui,sans-serif;content:attr(data-l);flex:0 0 7.5em;color:var(--soft)}
+.rk th,.rk td{padding:9px 4px}.rk .lg{display:none}.rk .sm{display:inline}.rk .pos{font-size:17px;width:auto}.rk .pts{font-size:16px}.rk th{font-size:13px}.stack td:empty{display:none}
+.prices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.badge{white-space:normal;text-align:center;max-width:9em}.brand{font-size:18px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav aria-label="Seções do site">
+<a class="brand" href="#inicio">Puerto Rico <span>SC2017</span></a>
+<div class="scroll">
+<a href="#eventos">Eventos</a><div class="dd"><a href="#ranking" aria-haspopup="true">Ranking ▾</a><div class="ddm"><a href="#ranking">Geral (desde 2017)</a><div class="dd3"><a href="#temporada" id="ddTemp">Temporada 2027</a><div class="ddm2" id="ddTempAnos" hidden></div></div><div class="dd2"><a href="#torneios" id="ddTorL">Torneios</a><div class="ddm2" id="ddTor" hidden></div></div></div></div><a href="#inscricao">Inscrição</a><a href="#galeria">Galeria</a><a href="#regras">Regras</a><a href="#taticas">Táticas</a><a href="#regulamento">Regulamento</a><a href="#apoiadores">Apoiadores</a><a href="#admin" id="navAdmin" hidden>Administração</a>
+</div>
+</nav>
+
+<header class="hero" id="inicio">
+<img src="porto.jpg" alt="Porto movimentado no Caribe com grandes veleiros atracados, estivadores carregando sacas de café, barris e fardos de tabaco, e casinhas coloniais nos morros">
+<div class="box">
+<h1>A comunidade de quem ama Puerto Rico</h1>
+<p>Plante, construa, negocie e embarque suas mercadorias rumo ao Velho Mundo. Aqui você encontra parceiros de mesa, encontros, campeonato e ranking.</p>
+<p class="next" id="heroNext"></p>
+<div class="btns"><a class="btn main" href="#inscricao">Quero me inscrever</a><a class="btn ghost" href="#ranking">Ver o ranking</a><a class="btn ghost" id="heroGrupo" hidden target="_blank" rel="noopener">Entrar no grupo</a></div>
+</div>
+</header>
+
+<section class="band" id="eventos"><div class="wrap">
+<h2>Próximos encontros</h2>
+<p class="lead soft">Noites de jogo, aulas para iniciantes e rodadas do campeonato. Chegue, sente e jogue.</p>
+<div class="btns"><a class="btn dark" href="https://visualpsistemas.com.br/teste/game/index.php?eventos=1" target="_blank" rel="noopener">Ver todos os eventos na nossa plataforma de jogos</a></div>
+<div class="events" id="evList"><div class="empty">Carregando os encontros…</div></div>
+</div></section>
+
+<section class="band sea" id="ranking"><div class="wrap">
+<h2>Ranking desde 2017</h2>
+<div class="rktabs"><a class="btn main small" href="#ranking">Geral</a><a class="btn ghost small" href="#temporada">Temporada</a><a class="btn ghost small" href="#torneios">Torneios</a></div>
+<p class="lead soft">Vitórias e jogos de cada jogador. O aproveitamento (%) é a parte dos jogos que terminou em vitória.</p>
+<div id="rkBox"><div class="empty">Carregando o ranking…</div></div>
+<p class="status" id="rkUpd" style="color:#C9DAD6;font-size:16px"></p>
+</div></section>
+
+<section class="band sea" id="temporada" style="border-top:1px solid rgba(245,238,223,.15)"><div class="wrap">
+<h2 id="tTit">Ranking da temporada 2027</h2>
+<div class="rktabs"><a class="btn ghost small" href="#ranking">Geral</a><a class="btn main small" href="#temporada">Temporada</a><a class="btn ghost small" href="#torneios">Torneios</a></div>
+<p class="lead soft">Só as partidas oficiais da temporada. Pontos por colocação: 1º = 5, 2º = 3, 3º = 2, 4º = 1, 5º = 0 (veja o <a href="#reg-temporada">regulamento</a>).</p>
+<div class="anos" id="tAnos" hidden></div>
+<div id="rkBoxT"><div class="empty">Carregando o ranking…</div></div>
+<p class="status" id="rkUpdT" style="color:#C9DAD6;font-size:16px"></p>
+</div></section>
+<section class="band sea" id="torneios" style="border-top:1px solid rgba(245,238,223,.15)"><div class="wrap">
+<h2>Torneios</h2>
+<div class="rktabs"><a class="btn ghost small" href="#ranking">Geral</a><a class="btn ghost small" href="#temporada">Temporada</a><a class="btn main small" href="#torneios">Torneios</a></div>
+<p class="lead soft">Cada torneio tem o seu próprio ranking, separado do geral e da temporada.</p>
+<div class="anos" id="torAnos" hidden></div>
+<div class="anos" id="torTabs" hidden></div>
+<div class="empty" id="torEmpty">Nenhum torneio por enquanto.</div>
+</div></section>
+<div id="torBox"></div>
+
+<section class="band" id="inscricao"><div class="wrap two">
+<div>
+<h2>Faça sua inscrição</h2>
+<p class="lead soft">Gratuita e aberta a todos: quem nunca jogou é muito bem-vindo, e a gente ensina tudo do zero.</p>
+<ol class="steps">
+<li><div><b>Preencha o formulário</b><br><span class="soft">Leva menos de um minuto.</span></div></li>
+<li><div><b>Entre no grupo</b><br><span class="soft">Lá combinamos dias, mesas e caronas.</span></div></li>
+<li><div><b>Venha jogar</b><br><span class="soft">Na primeira partida, alguém da comunidade explica as regras com você.</span></div></li>
+</ol>
+</div>
+<div>
+<form id="fInsc">
+<label>Nome completo<input id="iNome" required autocomplete="name"></label>
+<label>Como quer ser chamado(a)<input id="iApelido" autocomplete="nickname"></label>
+<label>Cidade<input id="iCidade" autocomplete="address-level2"></label>
+<label>WhatsApp<input id="iWhats" type="tel" inputmode="tel" placeholder="(00) 00000-0000" required autocomplete="tel"></label>
+<label>Sua experiência com Puerto Rico<select id="iNivel"><option>Nunca joguei</option><option>Já joguei algumas vezes</option><option>Jogo com frequência</option></select></label>
+<label class="check"><input type="checkbox" id="iCamp"> Quero participar do campeonato</label>
+<label>Recado (opcional)<textarea id="iMsg"></textarea></label>
+<button class="btn dark" type="submit">Enviar inscrição</button>
+<p class="status" id="iStatus" role="status"></p>
+</form>
+<div id="iFeito" class="ok" hidden></div>
+</div>
+</div></section>
+
+<section class="band sea" id="galeria"><div class="wrap">
+<h2>Fotos dos encontros</h2>
+<p class="lead soft">Mesas cheias, partidas apertadas e vitórias por um ponto.</p>
+<div id="galBox"><div class="empty">Carregando as fotos…</div></div>
+</div></section>
+
+<section class="band" id="regras"><div class="wrap">
+<h2>Como se joga</h2>
+<p class="lead soft">Puerto Rico (Andreas Seyfarth, 2002) é para 3 a 5 jogadores e dura de 90 a 150 minutos. Cada um comanda uma colônia: planta, produz, vende e embarca mercadorias. Vence quem somar mais pontos de vitória.</p>
+<div class="grid">
+<div class="card"><h3>A rodada</h3><p>O Governador escolhe um papel primeiro; depois, cada jogador escolhe um, em sentido horário. Todos executam a ação do papel escolhido, mas quem o escolheu ganha um privilégio. No fim da rodada, cada papel que ninguém pegou ganha 1 dobrão, e o Governador passa para a esquerda.</p></div>
+<div class="card"><h3>Como ganhar pontos</h3><p>Embarcando mercadorias (1 ponto por barril), construindo prédios (cada um vale pontos) e com os bônus dos prédios grandes ocupados no fim do jogo.</p><p class="tag">Expansão: cada nobre vale 1 ponto.</p></div>
+<div class="card"><h3>Fim do jogo</h3><p>A partida termina no fim da rodada em que: acabam as fichas de pontos, os colonos não bastam para encher o navio de colonos, ou alguém ocupa o 12º espaço da cidade. Empate: vence quem tiver mais dobrões + mercadorias.</p><p class="tag">Expansão: só termina quando acabam as fichas de pontos ou quando alguém ocupa o 12º espaço da cidade.</p></div>
+</div>
+<h3 style="margin-top:36px">Os papéis</h3>
+<div class="grid">
+<div class="card"><h3>Colono</h3><p>Cada um pega uma plantação das cartas abertas.</p><p class="tag">Privilégio: pode pegar uma pedreira no lugar.</p></div>
+<div class="card"><h3>Prefeito</h3><p>Os colonos do navio são distribuídos e cada um os coloca em plantações e prédios.</p><p class="tag">Privilégio: 1 colono extra.</p></div>
+<div class="card"><h3>Construtor</h3><p>Cada um pode comprar um prédio. Pedreiras ocupadas dão desconto.</p><p class="tag">Privilégio: 1 dobrão a menos.</p></div>
+<div class="card"><h3>Produtor</h3><p>Todos produzem mercadorias: plantação ocupada + prédio de produção ocupado (milho não precisa de prédio).</p><p class="tag">Privilégio: 1 mercadoria extra.</p></div>
+<div class="card"><h3>Comerciante</h3><p>Cada um pode vender uma mercadoria ao entreposto (4 espaços, sem repetir tipo, salvo com o Escritório).</p><p class="tag">Privilégio: +1 dobrão na venda.</p></div>
+<div class="card"><h3>Capitão</h3><p>Todos são obrigados a embarcar enquanto puderem. Cada navio leva só um tipo, e o mesmo tipo não vai em dois navios.</p><p class="tag">Privilégio: +1 ponto.</p></div>
+<div class="card"><h3>Garimpeiro</h3><p>Só aparece com 4 ou 5 jogadores. Não tem ação para os demais.</p><p class="tag">Privilégio: 1 dobrão.</p></div>
+</div>
+<h3 style="margin-top:36px">Preços no entreposto</h3>
+<div class="prices"><div><b>0</b>Milho</div><div><b>1</b>Índigo</div><div><b>2</b>Açúcar</div><div><b>3</b>Tabaco</div><div><b>4</b>Café</div></div>
+<h3 style="margin-top:36px">Preparação por número de jogadores</h3>
+<table class="setup stack">
+<thead><tr><th>Item</th><th>3 jogadores</th><th>4 jogadores</th><th>5 jogadores</th></tr></thead>
+<tbody>
+<tr><td>Dobrões iniciais</td><td>2 cada</td><td>3 cada</td><td>4 cada</td></tr>
+<tr><td>Plantação inicial</td><td>Índigo, índigo, milho</td><td>Índigo, índigo, milho, milho</td><td>Índigo ×3, milho ×2</td></tr>
+<tr><td>Fichas de pontos</td><td>75</td><td>100</td><td>122 (126 na Deluxe)</td></tr>
+<tr><td>Colonos na reserva*</td><td>55</td><td>75</td><td>95</td></tr>
+<tr><td>Papéis</td><td>6 (sem garimpeiros)</td><td>7 (1 garimpeiro)</td><td>8 (2 garimpeiros)</td></tr>
+<tr><td>Navios de carga</td><td>4, 5 e 6 espaços</td><td>5, 6 e 7 espaços</td><td>6, 7 e 8 espaços</td></tr>
+</tbody></table>
+<p style="margin-top:12px;font-size:15px;font-weight:700;color:var(--roof)">*Expansão: 20 nobres e ∞ colonos.</p>
+<p class="note" style="margin-top:6px">A plantação inicial segue a ordem a partir do Governador. Na dúvida, vale o manual oficial da sua edição.</p>
+</div></section>
+
+<section class="band sea" id="taticas"><div class="wrap">
+<h2>Táticas para começar bem</h2>
+<p class="lead soft">Não existe caminho único. Estes princípios ajudam quem está aprendendo e ainda fazem diferença em mesa experiente.</p>
+<div class="grid">
+<div class="card"><h3>Escolha pensando nos outros</h3><p>Antes de pegar um papel, veja quem mais ganha com ele. O melhor papel é o que ajuda você e atrapalha a mesa.</p></div>
+<div class="card"><h3>Embarque ou construção</h3><p>Defina cedo seu motor: muitas mercadorias para embarcar, ou dinheiro para prédios caros. Misturar os dois sem foco costuma perder.</p></div>
+<div class="card"><h3>Café e tabaco valem ouro</h3><p>São as mercadorias mais caras no entreposto. Ser o único a produzir uma delas garante vendas fáceis.</p></div>
+<div class="card"><h3>Cuidado com o Produtor</h3><p>Todos produzem quando ele sai. Se seus adversários têm mais mercadorias prontas, talvez seja hora de outro papel.</p></div>
+<div class="card"><h3>Pedreiras cedo</h3><p>Para uma estratégia de construção, pedreiras nas primeiras rodadas barateiam todos os prédios depois.</p></div>
+<div class="card"><h3>Não perca carga</h3><p>No Capitão, sobra só 1 barril guardado. Armazéns e um bom momento para pedir o papel evitam desperdício.</p></div>
+<div class="card"><h3>Prédios grandes no fim</h3><p>Guarda, Residência, Fortaleza, Alfândega e Prefeitura dão bônus altos. Planeje dinheiro e um colono para ocupá-los.</p></div>
+<div class="card"><h3>Conte os pontos de vitória</h3><p>Acompanhe quantas fichas de pontos ainda restam e quem está com mais PV. Saber quando o jogo vai acabar e quem está na frente muda a melhor jogada.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="regulamento"><div class="wrap">
+<h2>Regulamento</h2>
+<span class="draft">Versão inicial, em revisão</span>
+<div class="rktabs regtabs" role="tablist" aria-label="Partes do regulamento"><button type="button" class="btn small dark" role="tab" data-reg="geral" aria-selected="true" aria-controls="reg-geral">Geral</button><button type="button" class="btn small line" role="tab" data-reg="temporada" aria-selected="false" aria-controls="reg-temporada">Temporada</button><button type="button" class="btn small line" role="tab" data-reg="torneio" aria-selected="false" aria-controls="reg-torneio">Torneio</button></div>
+<div id="reg-geral" role="tabpanel">
+<details open><summary>1. Ranking geral</summary><ol>
+<li>O ranking geral reúne todas as partidas registradas desde 2017.</li>
+<li>Em cada partida registrada, todos os jogadores da mesa somam 1 jogo, e o 1º lugar soma também 1 vitória.</li>
+<li>O aproveitamento (%) é a parte dos jogos que terminou em vitória.</li>
+<li>A classificação é feita pelo número de vitórias; em caso de empate, pelo maior aproveitamento.</li>
+</ol></details>
+<details><summary>2. Regras gerais</summary><ol>
+<li>A partida só conta para o ranking se houver no mínimo 3 campeões na mesa. Se houver um novato, ele precisa ter no mínimo 5 participações anteriores.</li>
+<li>A cada partida, a posição dos jogadores na mesa e as construções do tabuleiro central são sorteados, assim como quem irá começar a partida. As mesas são sempre de 3 a 5 pessoas, priorizando mesas de 4 a 5.</li>
+<li>Usam-se as regras oficiais do jogo com a expansão (incluindo os nobres), com estas regras da comunidade:
+<ol style="margin:6px 0 4px">
+<li>Com a expansão, o fim dos colonos não encerra o jogo.</li>
+<li>17 construções comerciais (valor – quantidade): 1–1; 2–3; 3–2; 4–2; 5–3; 6–2; 7–2; 8–3; 9–1. Mais 5 construções grandes.</li>
+<li>No final de cada carta, as suas funções já são repostas.</li>
+<li><b>Joalheria</b>: só ativa com nobre.</li>
+<li><b>Cartório</b>: na fase de Comércio, você pode vender e depois negociar a plantação.</li>
+<li><b>Aqueduto</b>: você pode pegar o bônus nas duas fábricas grandes (índigo e açúcar).</li>
+<li><b>Mercado Negro</b>: pode usar o colono da pedreira para negociar sem perder o benefício.</li>
+</ol></li>
+</ol></details>
+<details><summary>3. Conduta e organização</summary><ol>
+<li>Tolerância de 15 minutos de atraso; depois disso, as mesas podem ser refeitas.</li>
+<li>Respeito e paciência, principalmente com iniciantes. Ajudar a entender as regras é sempre permitido; jogar pelo outro, não.</li>
+<li>Dúvidas de regra são resolvidas pela organização, consultando o manual oficial.</li>
+<li>Resultados são registrados pela organização ao fim de cada partida.</li>
+</ol></details>
+</div>
+<div id="reg-temporada" role="tabpanel" hidden>
+<details open><summary>1. Formato</summary><ol>
+<li>A temporada é disputada em etapas (encontros oficiais) ao longo do ano, jogando sempre com a expansão.</li>
+<li>As partidas da temporada serão contabilizadas se seguirem os mesmos critérios das regras gerais (<a href="#reg-geral">Regulamento Geral</a>).</li>
+</ol></details>
+<details><summary>2. Pontuação no ranking</summary><ol>
+<li>Por colocação na mesa: 1º lugar 5 pontos, 2º 3, 3º 2, 4º 1, 5º 0.</li>
+<li>A pontuação é a mesma para mesas de 3, 4 ou 5 jogadores. Exemplo: numa mesa de 4, o 1º faz 5 pontos, o 2º 3, o 3º 2 e o 4º 1. Numa mesa de 3, o 1º faz 5, o 2º 3 e o 3º 2.</li>
+<li>Cada partida jogada conta no histórico do jogador.</li>
+<li>Empates dentro da partida seguem o desempate oficial (dobrões + mercadorias). Persistindo, os jogadores dividem a colocação.</li>
+</ol></details>
+<details><summary>3. Desempate no ranking</summary><ol>
+<li>Maior pontuação (a soma dos pontos das suas colocações em todas as partidas jogadas).</li><li>Maior número de vitórias (1º lugares).</li><li>Maior número de 2º lugares.</li><li>Maior número de 3º lugares.</li><li>Maior número de 4º lugares.</li>
+</ol></details>
+<details><summary>4. Final da temporada</summary><ol>
+<li>Ao final da temporada, o 1º colocado do ranking se consagra campeão da temporada.</li>
+</ol></details>
+</div>
+<div id="reg-torneio" role="tabpanel" hidden>
+<details open><summary>1. Formato</summary><ol>
+<li>Para a realização do torneio, são necessárias duas, quatro ou oito mesas, cada uma com 3 a 5 jogadores. Todas as mesas de uma mesma fase devem ter o mesmo número de jogadores.</li>
+<li>As partidas do torneio serão contabilizadas no ranking geral se seguirem os mesmos critérios das regras gerais (<a href="#reg-geral">Regulamento Geral</a>).</li>
+<li>Mesas de 3 ou 4 jogadores: os 2 primeiros se classificam. Mesas de 5 jogadores: os 2 primeiros se classificam, e a última vaga fica para o melhor 3º colocado entre as duas mesas que formam a mesma mesa da próxima fase (Mesa 01 com Mesa 02, Mesa 03 com Mesa 04, e assim por diante). O melhor 3º é quem fez mais pontos de vitória; em caso de empate, quem tiver mais dobrões + mercadorias.</li>
+<li>Vence o torneio quem ficar em 1º lugar na última mesa.</li>
+</ol></details>
+<details><summary>2. Ranking do torneio</summary><ol>
+<li>Cada torneio tem o seu próprio ranking, separado do ranking geral e do da temporada.</li>
+<li>O campeão do torneio é quem fica em 1º lugar na última mesa.</li>
+<li>Os demais jogadores ficam ordenados pela fase mais avançada que alcançaram: quem chegou mais longe fica à frente.</li>
+<li>Entre jogadores eliminados na mesma fase, fica à frente quem teve a melhor colocação na mesa em que foi eliminado.</li>
+<li>Se dois ou mais jogadores empatarem em tudo numa partida do torneio (pontos de vitória, dobrões e mercadorias), fica à frente quem estiver mais bem colocado no ranking geral.</li>
+</ol></details>
+<details><summary>3. Regras de cada torneio</summary><ol>
+<li>Datas, formato e regras específicas de cada torneio: a definir pela organização.</li>
+</ol></details>
+</div>
+</div></section>
+
+<section class="band sea" id="apoiadores"><div class="wrap">
+<h2>Quem apoia a comunidade</h2>
+<p class="lead soft">Marcas e parceiros que ajudam a manter o Puerto Rico SC2017 vivo. Obrigado por estarem com a gente!</p>
+<div id="apBox"><div class="empty">Carregando os apoiadores…</div></div>
+</div></section>
+
+<section class="band" id="admin"><div class="wrap">
+<h2>Administração</h2>
+<p class="lead soft">Só você vê esta parte. Tudo o que for salvo aqui aparece no site para os visitantes.</p>
+
+<div class="panel"><h3>Inscritos <span class="soft" id="aCount"></span></h3>
+<div class="scroll"><table class="adm stack" id="aInsc"><thead><tr><th>Nome</th><th>Cidade</th><th>WhatsApp</th><th>Experiência</th><th>Campeonato</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="btns"><button class="btn line small" id="aCopy" type="button">Copiar lista</button></div>
+<p class="status" id="aInscSt"></p></div>
+
+<div class="panel"><h3>Ranking</h3>
+<div class="row" style="margin-bottom:12px"><label>Qual ranking editar<select id="aSel"><option value="geral">Geral (desde 2017)</option><option value="temporada">Temporada</option></select></label><label id="aTempL" hidden><span id="aTempLbl">Nome da temporada</span><input id="aTemp"></label><label id="aTorAnoL" hidden>Ano do torneio<input id="aTorAno" inputmode="numeric" placeholder="2026"></label><button class="btn line small" id="aFimTemp" type="button" hidden>Encerrar temporada e começar a próxima</button><button class="btn line small" id="aDelTor" type="button" hidden>Excluir este torneio</button></div>
+<div class="row" style="margin-bottom:12px"><label>Novo torneio<input id="aNovoTor" placeholder="Torneio 1"></label><button class="btn line small" id="aAddTor" type="button">Criar torneio</button></div>
+<div class="scroll"><table class="adm" id="aRank"><thead><tr><th>Jogador</th><th class="n">Vitórias</th><th class="n">Jogos</th><th></th></tr></thead><tbody></tbody></table></div>
+<label style="margin-top:12px">Período de apuração (aparece abaixo do ranking)<input id="aApur" placeholder="01/11/2017 até 29/11/2026"></label>
+<div class="row" style="margin-top:12px"><label>Novo jogador<input id="aNovo"></label><button class="btn line small" id="aAdd" type="button">Adicionar</button><button class="btn dark small" id="aSave" type="button">Salvar ranking</button></div>
+<h3 style="margin-top:22px">Registrar partida</h3>
+<p class="note">Escolha os jogadores pela colocação. Todos ganham 1 jogo, e o 1º lugar ganha também 1 vitória. Na temporada, cada jogador soma 1 na sua colocação (1º a 5º), e as partidas e os pontos são calculados sozinhos.</p>
+<div class="row" id="aPartida" style="margin-top:10px"></div>
+<div class="btns"><button class="btn dark small" id="aReg" type="button">Registrar resultado</button><button class="btn line small" id="aMontar" type="button" hidden>Só montar a mesa (sem resultado)</button></div>
+<div id="aMesas"></div>
+<p class="status" id="aRankSt"></p></div>
+
+<div class="panel"><h3>Encontros</h3>
+<div id="aEvList"></div>
+<div class="row" style="margin-top:12px">
+<label>Data<input id="eData" type="date"></label><label>Horário<input id="eHora" type="time"></label>
+<label>Título<input id="eTit" placeholder="Noite de Puerto Rico"></label><label>Local<input id="eLocal"></label>
+</div>
+<label style="margin-top:10px">Descrição<textarea id="eDesc"></textarea></label>
+<div class="btns"><button class="btn dark small" id="eAdd" type="button">Adicionar encontro</button></div>
+<p class="status" id="eSt"></p></div>
+
+<div class="panel"><h3>Fotos</h3>
+<div class="row"><label>Foto<input id="gFile" type="file" accept="image/*"></label><label>Legenda<input id="gLeg"></label><button class="btn dark small" id="gAdd" type="button">Enviar foto</button></div>
+<div id="aGal" class="grid"></div>
+<p class="status" id="gSt"></p></div>
+
+<div class="panel"><h3>Apoiadores</h3>
+<div id="aApList"></div>
+<div class="row" style="margin-top:12px"><label>Nome da marca<input id="apNome"></label><label>Link (Instagram ou site, opcional)<input id="apLink" placeholder="https://instagram.com/..."></label><label>Logo (imagem)<input id="apLogo" type="file" accept="image/*"></label></div>
+<label style="margin-top:10px">Frase curta (opcional)<input id="apDesc" placeholder="Ex.: Cede o espaço para os nossos encontros"></label>
+<div class="btns"><button class="btn dark small" id="apAdd" type="button">Adicionar apoiador</button></div>
+<p class="status" id="apSt"></p></div>
+
+<div class="panel"><h3>Contatos do site</h3>
+<div class="row"><label>Link do grupo (WhatsApp ou Discord)<input id="cGrupo" placeholder="https://chat.whatsapp.com/..."></label>
+<label>Seu WhatsApp para inscrições (só números, com DDD)<input id="cWhats" inputmode="numeric" placeholder="5511999999999"></label>
+<button class="btn dark small" id="cSave" type="button">Salvar contatos</button></div>
+<p class="status" id="cSt"></p></div>
+</div></section>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="btn ghost small x" type="button" id="lbX">✕ Fechar</button><img id="lbImg" alt=""><p id="lbCap"></p><div class="lbnav"><button class="btn ghost small" type="button" id="lbP">← Anterior</button><button class="btn ghost small" type="button" id="lbN">Próxima →</button></div></div>
+<footer><div class="wrap"><div><b style="color:#F5EEDF">Puerto Rico SC2017</b> · comunidade de jogadores de Puerto Rico</div><div><a id="footGrupo" hidden target="_blank" rel="noopener" style="color:var(--gold)">Entrar no grupo</a></div></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const PTS=[5,3,2,1,0];
+let db=null,user=null,assets=null,isAdmin=false,myId=null,canWrite=true;
+let apoio=[],tor=[],tempArq=[],selTemp=null,selTorAno=null,selTorId=null;
+const torAno=x=>String(x.ano||'2026');
+let apuracao='',admSel='geral',rk={geral:{j:[],a:'',upd:''},temporada:{j:[],a:'',nome:''}};
+let ranking=[],eventos=[],fotos=[],config={},inscritos=[],minha=null;
+
+function fmtData(d){const dt=new Date(d+'T12:00:00');if(isNaN(dt))return{dia:'?',mes:''};return{dia:dt.toLocaleDateString('pt-BR',{day:'2-digit'}),mes:dt.toLocaleDateString('pt-BR',{month:'short',weekday:'short'})}}
+function hoje(){const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+const pct=p=>num(p.partidas)?num(p.vitorias)/num(p.partidas)*100:0;
+const fmtPct=p=>pct(p).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function sorted(list){return list.map((p,i)=>[p,i]).sort((a,b)=>num(b[0].vitorias)-num(a[0].vitorias)||pct(b[0])-pct(a[0])||a[1]-b[1]).map(x=>x[0])}
+const movIcon=m=>m==='sobe'?' <span style="color:#7FD3A0" title="Subiu" aria-label="subiu">▲</span>':m==='desce'?' <span style="color:#F0A07C" title="Desceu" aria-label="desceu">▼</span>':'';
+
+function renderEventos(){
+  const futuros=eventos.filter(e=>(e.data||'')>=hoje()).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+  const box=$('#evList');
+  if(!futuros.length){box.innerHTML='<div class="empty">Nenhum encontro marcado ainda. Entre no grupo para saber das próximas datas.</div>';$('#heroNext').textContent='';return}
+  box.innerHTML=futuros.map(e=>{const f=fmtData(e.data);return `<article class="ev"><div class="d"><b>${esc(f.dia)}</b><span>${esc(f.mes)}</span></div><div><h3>${esc(e.titulo||'Encontro')}</h3><p class="meta">${esc([e.hora,e.local].filter(Boolean).join(' · '))}</p>${e.descricao?`<p style="margin-top:6px;white-space:pre-line">${esc(e.descricao)}</p>`:''}</div></article>`}).join('');
+  const n=futuros[0],f=fmtData(n.data);
+  $('#heroNext').innerHTML=`Próximo encontro: <b>${esc(f.dia)} ${esc(f.mes)}${n.hora?' · '+esc(n.hora):''}</b>${n.local?' · '+esc(n.local):''}`;
+}
+function rkTable(list){
+  return `<div class="tw"><table class="rk"><thead><tr><th>Pos.</th><th>Jogador</th><th class="n">Vitórias</th><th class="n">Jogos</th><th class="n">%</th></tr></thead><tbody>${sorted(list).map((p,i)=>`<tr class="${i<3?'top':''}"><td class="pos">${i+1}º</td><td>${esc(p.nome)}${movIcon(p.mov)}</td><td class="n pts">${num(p.vitorias)}</td><td class="n">${num(p.partidas)}${p.obs?esc(p.obs):''}</td><td class="n">${fmtPct(p)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+const partT=p=>[1,2,3,4,5].reduce((s,k)=>s+num(p['p'+k]),0);
+const ptsT=p=>PTS.reduce((s,v,k)=>s+v*num(p['p'+(k+1)]),0);
+function sortedT(list){return list.map((p,i)=>[p,i]).sort((a,b)=>ptsT(b[0])-ptsT(a[0])||num(b[0].p1)-num(a[0].p1)||num(b[0].p2)-num(a[0].p2)||num(b[0].p3)-num(a[0].p3)||num(b[0].p4)-num(a[0].p4)||a[1]-b[1]).map(x=>x[0])}
+const FASES=['1ª Fase','2ª Fase','3ª Fase','Final'];const MESAS=['Mesa 01','Mesa 02','Mesa 03','Mesa 04','Mesa 05','Mesa 06','Mesa 07','Mesa 08'];let lastMesa='Mesa 01',lastFase='1ª Fase';
+const ordMesa=m=>m==='Mesa final'?99:(parseInt(String(m).replace(/\D/g,''))||0);
+const nClass=m=>m.feito?(m.jogadores.length>=3?2:1):0;
+const parM=m=>{const n=ordMesa(m.mesa);return n%2?n+1:n-1};
+function melhor3(ms){const ok=new Set(),emp=new Set();for(const m of ms){if(m.fase==='Final'||!m.feito||m.jogadores.length!==5||!m.t3)continue;const o=ms.find(y=>y.fase===m.fase&&ordMesa(y.mesa)===parM(m)&&y.feito&&y.jogadores.length===5&&y.t3);if(!o)continue;const d=num(m.t3.pv)-num(o.t3.pv)||num(m.t3.dm)-num(o.t3.dm);if(d>0)ok.add(keyM(m));else if(d===0)emp.add(keyM(m))}return{ok,emp}}
+const normM=m=>{const fase=FASES.find(f=>f.toLowerCase()===String(m.fase||'').toLowerCase())||(m.mesa==='Mesa final'?'Final':'1ª Fase');return{...m,fase,mesa:fase==='Final'?'Mesa final':String(m.mesa||'Mesa 01')}};
+const keyM=m=>m.fase+'|'+m.mesa;
+const sortM=(a,b)=>FASES.indexOf(a.fase)-FASES.indexOf(b.fase)||ordMesa(a.mesa)-ordMesa(b.mesa);
+function renderTorneio(x){
+  const ms=(x.mesas||[]).filter(m=>m&&Array.isArray(m.jogadores)).map(normM).sort(sortM);
+  if(!ms.length)return '<div class="empty">As mesas deste torneio aparecem aqui assim que forem montadas.</div>';
+  const b3=melhor3(ms);
+  const qIdx=m=>{if(m.fase==='Final')return m.feito?[0]:[];const a=[...Array(nClass(m)).keys()];if(b3.ok.has(keyM(m)))a.push(2);return a};
+  const card=m=>{const fin=m.fase==='Final',q=qIdx(m);return `<div class="card${fin?' final':''}"><h3>${esc(m.mesa)}</h3><ol class="mlist">${m.jogadores.map((n,i)=>`<li class="${q.includes(i)?'q':''}"><span class="mp">${m.feito?(i+1)+'º':'•'}</span><span>${esc(n)}${m.feito&&i===2&&m.t3&&m.jogadores.length===5?`<br><span class="soft" style="font-size:14px">${num(m.t3.pv)} PV · ${num(m.t3.dm)} dobrões + mercadorias</span>`:''}</span>${q.includes(i)?`<span class="badge">${fin?'🏆 Campeão':i===2?'Classificado (melhor 3º)':'Classificado'}</span>`:''}</li>`).join('')}</ol>${m.feito?(b3.emp.has(keyM(m))?'<p class="soft" style="font-size:15px;margin-top:10px">O 3º lugar empatou com o 3º da outra mesa: a organização decide a vaga.</p>':''):'<p class="soft" style="font-size:15px;margin-top:10px">Aguardando resultado.</p>'}</div>`};
+  const fases=FASES.filter(f=>ms.some(m=>m.fase===f));
+  let h='';
+  for(const f of fases){const g=ms.filter(m=>m.fase===f);h+=`<h3 style="margin-top:28px;font-size:26px">${f==='Final'?'Final':esc(f)}</h3><div class="grid" style="margin-top:12px">${g.map(card).join('')}</div>`}
+  const ult=fases[fases.length-1];
+  if(ult!=='Final'){const qs=ms.filter(m=>m.fase===ult).flatMap(m=>qIdx(m).map(i=>m.jogadores[i]).filter(Boolean));if(qs.length)h+=`<div class="card" style="margin-top:20px"><h3>Classificados para a próxima fase</h3><p style="margin-top:6px">${qs.map(esc).join(', ')}</p></div>`}
+  return h;
+}
+const rkF=()=>admSel.startsWith('t:')?[]:admSel==='temporada'?['p1','p2','p3','p4','p5']:['vitorias','partidas'];
+function rkTableT(list){
+  return `<div class="tw"><table class="rk"><thead><tr><th>Pos.</th><th>Jogador</th><th class="n"><span class="lg">Partidas</span><span class="sm">PJ</span></th><th class="n">1º</th><th class="n">2º</th><th class="n">3º</th><th class="n">4º</th><th class="n">5º</th><th class="n"><span class="lg">Pontos</span><span class="sm">Pts</span></th></tr></thead><tbody>${sortedT(list).map((p,i)=>`<tr class="${i<3?'top':''}"><td class="pos">${i+1}º</td><td>${esc(p.nome)}${movIcon(p.mov)}</td><td class="n">${partT(p)}</td>${[1,2,3,4,5].map(k=>`<td class="n">${num(p['p'+k])}</td>`).join('')}<td class="n pts">${ptsT(p)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function renderRanking(){
+  const g=rk.geral,t=rk.temporada,nome=t.nome||'2027';
+  $('#rkBox').innerHTML=g.j.length?rkTable(g.j):'<div class="empty">O ranking geral aparece aqui assim que houver resultados.</div>';
+  $('#rkUpd').textContent=g.a?'Apuração: '+g.a:(g.upd?'Atualizado em '+new Date(g.upd).toLocaleDateString('pt-BR'):'');
+  const anosT=[nome,...tempArq.map(x=>String(x.nome)).filter(n=>n!==nome)].sort((x,y)=>y.localeCompare(x));
+  if(selTemp&&!anosT.includes(selTemp))selTemp=null;
+  const vT=selTemp&&selTemp!==nome?tempArq.find(x=>String(x.nome)===selTemp):null;
+  const tj=vT?(vT.jogadores||[]):t.j,ta=vT?String(vT.apuracao||''):t.a,tn=vT?String(vT.nome):nome;
+  $('#tTit').textContent='Ranking da temporada '+tn;$('#ddTemp').textContent='Temporada'+(anosT.length>1?' ▸':' '+nome);
+  $('#tAnos').innerHTML=anosT.length>1?'<span class="lbl">Ano:</span>'+anosT.map(n=>`<a class="btn small ${n===tn?'main':'ghost'}" href="#temporada" data-tano="${esc(n)}">${esc(n)}</a>`).join(''):'';$('#tAnos').hidden=anosT.length<2;
+  $('#ddTempAnos').innerHTML=anosT.map(n=>`<a href="#temporada" data-tano="${esc(n)}">${esc(n)}</a>`).join('');$('#ddTempAnos').hidden=anosT.length<2;
+  $('#rkBoxT').innerHTML=tj.length?rkTableT(tj):(vT?'<div class="empty">Sem resultados registrados nesta temporada.</div>':`<div class="empty">A temporada ${esc(nome)} ainda não começou. Os resultados aparecem aqui a partir da primeira etapa.</div>`);
+  $('#rkUpdT').textContent=ta?'Apuração: '+ta:'';
+  const anos=[...new Set(tor.map(torAno))].sort((x,y)=>y.localeCompare(x));
+  if(!anos.includes(selTorAno))selTorAno=anos[0]||null;
+  const doAno=tor.filter(x=>torAno(x)===selTorAno);
+  if(!doAno.some(x=>x.id===selTorId))selTorId=doAno.length?doAno[doAno.length-1].id:null;
+  $('#torAnos').innerHTML=anos.length?'<span class="lbl">Ano:</span>'+anos.map(n=>`<a class="btn small ${n===selTorAno?'main':'ghost'}" href="#torneios" data-torano="${esc(n)}">${esc(n)}</a>`).join(''):'';$('#torAnos').hidden=!anos.length;
+  $('#torTabs').innerHTML=doAno.length?'<span class="lbl">Torneio:</span>'+doAno.map(x=>`<a class="btn small ${x.id===selTorId?'main':'ghost'}" href="#tor-${esc(x.id)}" data-torid="${esc(x.id)}">${esc(x.nome)}</a>`).join(''):'';$('#torTabs').hidden=!doAno.length;
+  $('#ddTor').innerHTML=anos.map(n=>`<a href="#torneios" data-torano="${esc(n)}">${esc(n)}</a>`).join('');$('#ddTor').hidden=!anos.length;
+  $('#ddTorL').textContent='Torneios'+(anos.length?' ▸':'');$('#torEmpty').hidden=!!tor.length;
+  const x=tor.find(y=>y.id===selTorId);
+  $('#torBox').innerHTML=x?`<section class="band sea" id="tor-${esc(x.id)}" style="border-top:1px solid rgba(245,238,223,.15)"><div class="wrap"><h2>${esc(x.nome)}</h2><p class="lead soft">Torneio de ${esc(torAno(x))}.</p>${renderTorneio(x)}${x.apuracao?`<p class="status" style="color:#C9DAD6;font-size:16px">Apuração: ${esc(x.apuracao)}</p>`:''}</div></section>`:'';
+}
+const okLink=u=>/^https:\/\//.test(String(u||''));
+function renderApoio(){
+  const box=$('#apBox');
+  box.innerHTML=apoio.length?`<div class="apg">${apoio.map(a=>`<div class="card ap"><div class="logo">${a.logo?`<img src="${esc(a.logo)}.jpg" alt="Logo ${esc(a.nome)}" loading="lazy">`:`<span>${esc(a.nome)}</span>`}</div><h3>${esc(a.nome)}</h3>${a.desc?`<p>${esc(a.desc)}</p>`:''}${okLink(a.link)?`<p><a href="${esc(a.link)}" target="_blank" rel="noopener">Conhecer →</a></p>`:''}</div>`).join('')}</div>`:'<div class="empty">Em breve, as marcas que apoiam a comunidade aparecem aqui.</div>';
+  if(isAdmin)$('#aApList').innerHTML=apoio.length?apoio.map(a=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span><b>${esc(a.nome)}</b>${a.desc?' · '+esc(a.desc):''}</span><button class="btn line small" type="button" data-delap="${esc(a.id)}">Remover</button></div>`).join(''):'<p class="soft">Nenhum apoiador cadastrado.</p>';
+}
+function renderGaleria(){
+  const box=$('#galBox');
+  if(!fotos.length){box.innerHTML='<div class="empty">As fotos dos encontros vão aparecer aqui.</div>';return}
+  box.innerHTML=`<div class="gal" id="gal">${fotos.map(f=>`<figure><img loading="lazy" src="${esc(f.id)}.jpg" alt="${esc(f.legenda||'Foto de um encontro')}">${f.legenda?`<figcaption>${esc(f.legenda)}</figcaption>`:''}</figure>`).join('')}</div><div class="galnav"><button class="btn ghost small" type="button" data-g="-1" aria-label="Foto anterior">← Anterior</button><button class="btn ghost small" type="button" data-g="1" aria-label="Próxima foto">Próxima →</button></div>`;
+}
+function renderContatos(){
+  const g=config.grupo&&/^https:\/\//.test(config.grupo)?config.grupo:'';
+  for(const a of [$('#heroGrupo'),$('#footGrupo')]){if(g){a.href=g;a.hidden=false}else a.hidden=true}
+}
+function renderInscricao(){
+  const f=$('#fInsc'),ok=$('#iFeito');
+  if(minha){f.hidden=true;ok.hidden=false;ok.innerHTML=`<h3>Inscrição recebida!</h3><p style="margin-top:6px">Que bom ter você, ${esc(minha.apelido||minha.nome)}. ${config.grupo&&/^https:\/\//.test(config.grupo)?'O próximo passo é entrar no grupo:':'Fique de olho nos próximos encontros.'}</p><div class="btns">${config.grupo&&/^https:\/\//.test(config.grupo)?`<a class="btn dark" href="${esc(config.grupo)}" target="_blank" rel="noopener">Entrar no grupo</a>`:''}<button class="btn line" type="button" id="iEdit">Editar inscrição</button></div>`}
+  else{f.hidden=false;ok.hidden=true}
+}
+function waLink(d){const n=(config.whats||'').replace(/\D/g,'');if(n.length<10)return '';const t=`Olá! Quero me inscrever na comunidade Puerto Rico SC2017.\nNome: ${d.nome}\nApelido: ${d.apelido||'-'}\nCidade: ${d.cidade||'-'}\nWhatsApp: ${d.whats}\nExperiência: ${d.nivel}\nCampeonato: ${d.campeonato?'Sim':'Não'}${d.recado?'\nRecado: '+d.recado:''}`;return 'https://wa.me/'+n+'?text='+encodeURIComponent(t)}
+
+$('#fInsc').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const d={nome:$('#iNome').value.trim(),apelido:$('#iApelido').value.trim(),cidade:$('#iCidade').value.trim(),whats:$('#iWhats').value.trim(),nivel:$('#iNivel').value,campeonato:$('#iCamp').checked,recado:$('#iMsg').value.trim(),em:new Date().toISOString()};
+  const st=$('#iStatus');if(!d.nome||!d.whats){st.textContent='Preencha nome e WhatsApp.';return}
+  const wa=waLink(d);
+  if(db&&myId&&canWrite){
+    st.textContent='Enviando…';
+    try{await db.doc('inscricoes/'+myId).set(d);minha=d;st.textContent='';renderInscricao();return}catch(e){canWrite=false}
+  }
+  st.innerHTML=wa?`Para concluir, envie seus dados pelo WhatsApp: <a href="${esc(wa)}" target="_blank" rel="noopener">abrir conversa com a organização</a>.`:'Não foi possível enviar por aqui. Mande seus dados para a organização pelo grupo ou por mensagem.';
+});
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.id==='iEdit'&&minha){$('#iNome').value=minha.nome||'';$('#iApelido').value=minha.apelido||'';$('#iCidade').value=minha.cidade||'';$('#iWhats').value=minha.whats||'';$('#iNivel').value=minha.nivel||'Nunca joguei';$('#iCamp').checked=!!minha.campeonato;$('#iMsg').value=minha.recado||'';minha=null;renderInscricao()}
+  if(t.dataset.g){const g=$('#gal');if(g)g.scrollBy({left:num(t.dataset.g)*g.clientWidth*.8,behavior:'smooth'})}
+});
+document.addEventListener('keydown',e=>{const g=$('#gal');if(!g||!g.contains(document.activeElement)&&document.activeElement!==g)return;if(e.key==='ArrowRight')g.scrollBy({left:g.clientWidth*.8});if(e.key==='ArrowLeft')g.scrollBy({left:-g.clientWidth*.8})});
+
+/* ---------- abas do regulamento ---------- */
+{
+  const tabs=[...document.querySelectorAll('[data-reg]')];
+  const show=k=>{tabs.forEach(b=>{const on=b.dataset.reg===k;b.classList.toggle('dark',on);b.classList.toggle('line',!on);b.setAttribute('aria-selected',on?'true':'false');$('#reg-'+b.dataset.reg).hidden=!on})};
+  tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.reg)));
+  const fromHash=()=>{const m=/^#reg-(geral|temporada|torneio)$/.exec(location.hash);if(m){show(m[1]);$('#regulamento').scrollIntoView()}};
+  addEventListener('hashchange',fromHash);fromHash();
+}
+
+document.addEventListener('click',e=>{const a=e.target.closest('[data-tano],[data-torano],[data-torid]');if(!a)return;if(a.dataset.tano)selTemp=a.dataset.tano;if(a.dataset.torano){selTorAno=a.dataset.torano;selTorId=null}if(a.dataset.torid)selTorId=a.dataset.torid;renderRanking()});
+/* ---------- foto ampliada ---------- */
+{
+  let i=0,last=null;
+  const show=k=>{if(!fotos.length)return;i=(k+fotos.length)%fotos.length;const f=fotos[i];$('#lbImg').src=f.id+'.jpg';$('#lbImg').alt=f.legenda||'Foto de um encontro';$('#lbCap').textContent=f.legenda||'';$('#lbP').hidden=$('#lbN').hidden=fotos.length<2};
+  const open=k=>{last=document.activeElement;show(k);$('#lb').hidden=false;document.body.style.overflow='hidden';$('#lbX').focus()};
+  const close=()=>{$('#lb').hidden=true;document.body.style.overflow='';if(last)last.focus()};
+  document.addEventListener('click',e=>{const im=e.target.closest('#gal img');if(im){const k=[...document.querySelectorAll('#gal img')].indexOf(im);if(k>=0)open(k)}});
+  $('#lbX').addEventListener('click',close);$('#lbP').addEventListener('click',()=>show(i-1));$('#lbN').addEventListener('click',()=>show(i+1));
+  $('#lb').addEventListener('click',e=>{if(e.target.id==='lb')close()});
+  document.addEventListener('keydown',e=>{if($('#lb').hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+}
+/* ---------- menu do ranking ---------- */
+{
+  const nav=$('nav'),dd=$('.dd'),ddA=dd.querySelector('a'),ddM=$('.ddm'),dd2=$('.dd2'),dd2A=$('#ddTorL');
+  const hover=()=>matchMedia('(hover:hover)').matches;
+  let tm;
+  const place=()=>{const n=nav.getBoundingClientRect(),r=ddA.getBoundingClientRect(),w=ddM.offsetWidth||210;let l=r.left-n.left;l=Math.min(l,n.width-w-8);ddM.style.left=Math.max(8,l)+'px'};
+  const open=()=>{clearTimeout(tm);dd.classList.add('open');ddA.setAttribute('aria-expanded','true');place()};
+  const close=()=>{dd.classList.remove('open');dd2.classList.remove('open');ddA.setAttribute('aria-expanded','false')};
+  ddA.setAttribute('aria-expanded','false');
+  dd.addEventListener('mouseenter',()=>{if(hover())open()});
+  dd.addEventListener('mouseleave',()=>{if(hover()){clearTimeout(tm);tm=setTimeout(close,300)}});
+  let wasOpen=false;ddA.addEventListener('pointerdown',()=>{wasOpen=dd.classList.contains('open')});
+  ddA.addEventListener('click',e=>{if(hover()){close();return}e.preventDefault();wasOpen?close():open();wasOpen=dd.classList.contains('open')});
+  dd2A.addEventListener('click',e=>{if(hover()||$('#ddTor').hidden){close();return}e.preventDefault();dd2.classList.toggle('open');place()});
+  ddM.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a!==dd2A)close()});
+  dd.addEventListener('focusin',open);
+  dd.addEventListener('focusout',()=>setTimeout(()=>{if(!dd.contains(document.activeElement))close()},0));
+  document.addEventListener('click',e=>{if(!dd.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){close();ddA.focus()}});
+  $('nav .scroll').addEventListener('scroll',()=>{if(dd.classList.contains('open'))place()});
+  addEventListener('resize',()=>{if(dd.classList.contains('open'))place()});
+}
+
+/* ---------- administração ---------- */
+function renderAdmin(){
+  if(!isAdmin)return;
+  $('#aSel').innerHTML=`<option value="geral">Geral (desde 2017)</option><option value="temporada">Temporada ${esc(rk.temporada.nome||'2027')}</option>`+tor.map(t=>`<option value="t:${esc(t.id)}">Torneio: ${esc(t.nome)} (${esc(torAno(t))})</option>`).join('');$('#aSel').value=admSel;
+  $('#aRank thead').innerHTML=admSel.startsWith('t:')?'<tr><th>Jogador</th><th></th></tr>':admSel==='temporada'?'<tr><th>Jogador</th><th class="n">1º</th><th class="n">2º</th><th class="n">3º</th><th class="n">4º</th><th class="n">5º</th><th class="n">Partidas</th><th class="n">Pontos</th><th></th></tr>':'<tr><th>Jogador</th><th class="n">Vitórias</th><th class="n">Jogos</th><th></th></tr>';
+  $('#aCount').textContent=inscritos.length?`(${inscritos.length})`:'';
+  $('#aInsc tbody').innerHTML=inscritos.length?inscritos.map((p,i)=>`<tr><td>${esc(p.nome)}${p.apelido?` <span class="soft">(${esc(p.apelido)})</span>`:''}</td><td>${esc(p.cidade)}</td><td>${esc(p.whats)}</td><td>${esc(p.nivel)}</td><td>${p.campeonato?'Sim':'Não'}</td><td><button class="btn line small" type="button" data-addrk="${i}">Pôr no ranking</button></td></tr>`).join(''):'<tr><td colspan="6" class="soft">Ninguém se inscreveu pelo site ainda.</td></tr>';
+  $('#aRank tbody').innerHTML=ranking.length?ranking.map((p,i)=>`<tr><td><input data-rk="${i}" data-f="nome" value="${esc(p.nome)}" aria-label="Nome"></td>${rkF().map(f=>`<td class="n"><input type="number" data-rk="${i}" data-f="${f}" value="${num(p[f])}" aria-label="${f}"></td>`).join('')}${admSel==='temporada'?`<td class="n">${partT(p)}</td><td class="n"><b>${ptsT(p)}</b></td>`:''}<td><button class="btn line small" type="button" data-delrk="${i}">Remover</button></td></tr>`).join(''):'<tr><td colspan="4" class="soft">Nenhum jogador no ranking.</td></tr>';
+  const opts='<option value="">—</option>'+ranking.map((p,i)=>`<option value="${i}">${esc(p.nome)}</option>`).join('');
+  const isT=admSel.startsWith('t:');
+  $('#aPartida').innerHTML=(isT?`<label>Fase<select id="aFase">${FASES.map(f=>`<option${f===lastFase?' selected':''}>${f}</option>`).join('')}</select></label><label>Mesa<select id="aMesa"${lastFase==='Final'?' disabled':''}>${(lastFase==='Final'?['Mesa final']:MESAS).map(m=>`<option${m===lastMesa?' selected':''}>${m}</option>`).join('')}</select></label><label>PV do 3º colocado (só mesa de 5)<input id="aPV3" type="number" inputmode="numeric"></label><label>Dobrões + mercadorias do 3º (só mesa de 5)<input id="aDM3" type="number" inputmode="numeric"></label>`:'')+PTS.map((p,i)=>`<label>${isT?'':''}${i+1}º lugar<select data-pos="${i}">${opts}</select></label>`).join('');
+  $('#aMontar').hidden=!isT;
+  const tt=isT?tor.find(x=>'t:'+x.id===admSel):null;
+  $('#aMesas').innerHTML=tt&&(tt.mesas||[]).length?'<h3 style="margin-top:18px">Mesas deste torneio</h3>'+tt.mesas.map(normM).sort(sortM).map(m=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span><b>${esc(m.fase==='Final'?'Final':m.fase+' · '+m.mesa)}</b>: ${m.jogadores.map((n,i)=>m.feito?(i+1)+'º '+esc(n):esc(n)).join(', ')}${m.feito?'':' <span class="soft">(sem resultado)</span>'}</span><button class="btn line small" type="button" data-delmesa="${esc(keyM(m))}">Remover</button></div>`).join(''):'';
+  $('#aEvList').innerHTML=eventos.length?[...eventos].sort((a,b)=>(a.data||'').localeCompare(b.data||'')).map(e=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span><b>${esc(e.data)}</b> ${esc(e.hora)} · ${esc(e.titulo)} · ${esc(e.local)}</span><button class="btn line small" type="button" data-delev="${esc(e.id)}">Remover</button></div>`).join(''):'<p class="soft">Nenhum encontro cadastrado.</p>';
+  $('#aGal').innerHTML=fotos.map(f=>`<div class="card"><img src="${esc(f.id)}.jpg" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px"><p style="margin:8px 0">${esc(f.legenda)}</p><button class="btn line small" type="button" data-delft="${esc(f.id)}">Remover</button></div>`).join('');
+  if(document.activeElement!==$('#cGrupo'))$('#cGrupo').value=config.grupo||'';
+  if(document.activeElement!==$('#cWhats'))$('#cWhats').value=config.whats||'';
+}
+async function save(path,data,st,okMsg){const el=$(st);el.textContent='Salvando…';try{await db.doc(path).set(data);el.textContent=okMsg}catch(e){el.textContent='Não foi possível salvar ('+(e&&e.code||'erro')+'). Tente de novo.'}}
+const saveRank=msg=>{apuracao=$('#aApur').value.trim();if(admSel.startsWith('t:')){const id=admSel.slice(2),nm=$('#aTemp').value.trim();const an=$('#aTorAno').value.trim();tor=tor.map(t=>t.id===id?{...t,nome:nm||t.nome,ano:an||torAno(t),jogadores:ranking,apuracao}:t);return save('site/torneios',{lista:tor},'#aRankSt',msg||'Torneio salvo.')}const d={jogadores:ranking,apuracao,atualizado:new Date().toISOString()};if(admSel==='temporada')d.nome=$('#aTemp').value.trim()||'2027';return save(admSel==='geral'?'site/ranking':'site/temporada',d,'#aRankSt',msg||'Ranking salvo.')};
+function syncAdm(){let s;if(admSel.startsWith('t:')){const t=tor.find(x=>'t:'+x.id===admSel);if(!t){admSel='temporada';return syncAdm()}s={j:t.jogadores||[],a:t.apuracao||'',n:t.nome||''}}else s={j:rk[admSel].j,a:rk[admSel].a,n:rk.temporada.nome||''};ranking=s.j;apuracao=s.a;if(document.activeElement!==$('#aApur'))$('#aApur').value=apuracao;if(document.activeElement!==$('#aTemp'))$('#aTemp').value=s.n;$('#aTempL').hidden=admSel==='geral';$('#aTempLbl').textContent=admSel==='temporada'?'Nome da temporada':'Nome do torneio';$('#aDelTor').hidden=!admSel.startsWith('t:');$('#aTorAnoL').hidden=!admSel.startsWith('t:');$('#aFimTemp').hidden=admSel!=='temporada';if(admSel.startsWith('t:')&&document.activeElement!==$('#aTorAno')){const t=tor.find(x=>'t:'+x.id===admSel);$('#aTorAno').value=t?torAno(t):''}}
+$('#aSel').addEventListener('change',()=>{admSel=$('#aSel').value;syncAdm();renderAdmin();$('#aRankSt').textContent=admSel==='geral'?'Editando o ranking geral.':admSel==='temporada'?'Editando o ranking da temporada.':'Editando o torneio.'});
+$('#aAddTor').addEventListener('click',()=>{const tp=rk.temporada.nome||'2027';const n=$('#aNovoTor').value.trim()||('Torneio '+(tor.length+1));const t={id:uid(),nome:n,temporada:tp,ano:String(new Date().getFullYear()),jogadores:[],apuracao:''};tor=[...tor,t];$('#aNovoTor').value='';admSel='t:'+t.id;syncAdm();renderAdmin();renderRanking();save('site/torneios',{lista:tor},'#aRankSt',n+' criado. Agora adicione os jogadores.')});
+let fimArm=false,fimTm;
+$('#aFimTemp').addEventListener('click',async()=>{const b=$('#aFimTemp'),cur=rk.temporada,nome=cur.nome||'2027',prox=/^\d{4}$/.test(nome)?String(+nome+1):nome+' (nova)';if(!fimArm){fimArm=true;b.textContent='Clique de novo para confirmar';$('#aRankSt').textContent=`A temporada ${nome} será guardada no histórico (continua visível no site) e a temporada ${prox} começa vazia. Clique de novo para confirmar.`;clearTimeout(fimTm);fimTm=setTimeout(()=>{fimArm=false;b.textContent='Encerrar temporada e começar a próxima'},6000);return}fimArm=false;clearTimeout(fimTm);b.textContent='Encerrar temporada e começar a próxima';const lista=[...tempArq.filter(x=>String(x.nome)!==nome),{nome,jogadores:cur.j,apuracao:cur.a}];$('#aRankSt').textContent='Guardando…';try{await db.doc('site/temporadas_arquivo').set({lista});await db.doc('site/temporada').set({nome:prox,jogadores:[],apuracao:'',atualizado:new Date().toISOString()});selTemp=null;$('#aRankSt').textContent=`Temporada ${nome} guardada. A temporada ${prox} começou.`}catch(e){$('#aRankSt').textContent='Não foi possível encerrar a temporada. Tente de novo.'}});
+let delArm=null,delTm;
+$('#aDelTor').addEventListener('click',()=>{if(!admSel.startsWith('t:'))return;const id=admSel.slice(2),t=tor.find(x=>x.id===id),b=$('#aDelTor');if(!t)return;if(delArm!==id){delArm=id;b.textContent='Clique de novo para confirmar';$('#aRankSt').textContent='Excluir '+t.nome+'? As mesas e o ranking deste torneio serão apagados. Clique de novo no botão para confirmar.';clearTimeout(delTm);delTm=setTimeout(()=>{delArm=null;b.textContent='Excluir este torneio'},6000);return}delArm=null;clearTimeout(delTm);b.textContent='Excluir este torneio';tor=tor.filter(x=>x.id!==id);admSel='temporada';syncAdm();renderAdmin();renderRanking();save('site/torneios',{lista:tor},'#aRankSt',t.nome+' excluído.')});
+const saveEv=()=>save('site/eventos',{lista:eventos},'#eSt','Encontros salvos.');
+const saveFt=()=>save('site/galeria',{fotos},'#gSt','Galeria salva.');
+const saveAp=msg=>save('site/apoiadores',{lista:apoio},'#apSt',msg);
+$('#apAdd').addEventListener('click',async()=>{const nome=$('#apNome').value.trim(),link=$('#apLink').value.trim(),desc=$('#apDesc').value.trim(),f=$('#apLogo').files[0];if(!nome){$('#apSt').textContent='Preencha o nome da marca.';return}if(link&&!okLink(link)){$('#apSt').textContent='O link precisa começar com https://';return}let logo='';if(f){if(!assets){$('#apSt').textContent='O envio de imagens não está disponível nesta visualização.';return}$('#apSt').textContent='Enviando o logo…';try{logo=(await assets.upload(f)).id}catch(e){$('#apSt').textContent='Não foi possível enviar o logo.';return}}apoio=[...apoio,{id:uid(),nome,link,desc,logo}];for(const i of ['#apNome','#apLink','#apDesc','#apLogo'])$(i).value='';renderApoio();saveAp(nome+' adicionado.')});
+
+$('#aRank').addEventListener('input',e=>{const t=e.target;if(t.dataset.rk==null)return;const p=ranking[num(t.dataset.rk)];if(!p)return;ranking=ranking.map(x=>x===p?{...x,[t.dataset.f]:t.dataset.f==='nome'?t.value:num(t.value)}:x);$('#aRankSt').textContent='Alterações ainda não salvas.'});
+$('#aAdd').addEventListener('click',()=>{const n=$('#aNovo').value.trim();if(!n)return;ranking=[...ranking,{id:uid(),nome:n,partidas:0,vitorias:0}];$('#aNovo').value='';renderAdmin();saveRank('Jogador adicionado.')});
+$('#aSave').addEventListener('click',()=>saveRank());
+function regMesa(sel,feito){const id=admSel.slice(2),fase=($('#aFase')||{}).value||'1ª Fase',mesa=fase==='Final'?'Mesa final':(($('#aMesa')||{}).value||'Mesa 01');lastFase=fase;if(fase!=='Final')lastMesa=mesa;const jg=sel.map(i=>ranking[num(i)]).filter(Boolean).map(p=>p.nome);const pv=($('#aPV3')||{}).value,dm=($('#aDM3')||{}).value;if(feito&&fase!=='Final'&&jg.length===5&&(pv===''||dm==='')){$('#aRankSt').textContent='Mesa de 5: preencha os pontos de vitória e os dobrões + mercadorias do 3º colocado.';return}const m={fase,mesa,jogadores:jg,feito};if(feito&&jg.length===5&&fase!=='Final')m.t3={pv:num(pv),dm:num(dm)};tor=tor.map(x=>x.id===id?{...x,mesas:[...(x.mesas||[]).map(normM).filter(y=>keyM(y)!==keyM(m)),m]}:x);renderAdmin();renderRanking();const nm=fase==='Final'?'Mesa final':fase+' · '+mesa;saveRank(feito?nm+': resultado registrado.':nm+' montada.')}
+$('#aPartida').addEventListener('change',e=>{if(e.target.id==='aMesa')lastMesa=e.target.value;if(e.target.id==='aFase'){lastFase=e.target.value;const ms=$('#aMesa');ms.disabled=lastFase==='Final';ms.innerHTML=(lastFase==='Final'?['Mesa final']:MESAS).map(m=>`<option${m===lastMesa?' selected':''}>${m}</option>`).join('')}});
+$('#aMontar').addEventListener('click',()=>{const sel=[...document.querySelectorAll('#aPartida select[data-pos]')].map(s=>s.value).filter(v=>v!=='');if(sel.length<2){$('#aRankSt').textContent='Escolha os jogadores da mesa.';return}if(new Set(sel).size!==sel.length){$('#aRankSt').textContent='Um jogador aparece duas vezes.';return}regMesa(sel,false)});
+$('#aReg').addEventListener('click',()=>{
+  const sel=[...document.querySelectorAll('#aPartida select[data-pos]')].map(s=>s.value).filter(v=>v!=='');
+  if(sel.length<2){$('#aRankSt').textContent='Escolha pelo menos dois jogadores.';return}
+  if(new Set(sel).size!==sel.length){$('#aRankSt').textContent='Um jogador aparece em duas colocações.';return}
+  if(admSel.startsWith('t:')){regMesa(sel,true);return}
+  ranking=ranking.map((p,i)=>{const pos=sel.indexOf(String(i));if(pos<0)return p;if(admSel==='temporada'){const k='p'+(pos+1);return{...p,[k]:num(p[k])+1}}return{...p,partidas:num(p.partidas)+1,vitorias:num(p.vitorias)+(pos===0?1:0)}});
+  renderAdmin();saveRank('Partida registrada.');
+});
+document.addEventListener('click',e=>{
+  const t=e.target;if(!isAdmin)return;
+  if(t.dataset.delrk){ranking=ranking.filter((_,i)=>i!==num(t.dataset.delrk));renderAdmin();saveRank('Jogador removido.')}
+  if(t.dataset.addrk){const p=inscritos[num(t.dataset.addrk)];if(!p)return;const nome=p.apelido||p.nome;if(ranking.some(r=>r.nome===nome)){$('#aInscSt').textContent=nome+' já está no ranking.';return}ranking=[...ranking,{id:uid(),nome,pontos:0,partidas:0,vitorias:0}];renderAdmin();saveRank(nome+' entrou no ranking.')}
+  if(t.dataset.delmesa&&admSel.startsWith('t:')){const id=admSel.slice(2),ms=t.dataset.delmesa;tor=tor.map(x=>x.id===id?{...x,mesas:(x.mesas||[]).map(normM).filter(y=>keyM(y)!==ms)}:x);renderAdmin();renderRanking();saveRank(ms.replace('|',' · ').replace('Final · ','')+' removida.')}
+  if(t.dataset.delap){apoio=apoio.filter(x=>x.id!==t.dataset.delap);renderApoio();saveAp('Apoiador removido.')}
+  if(t.dataset.delev){eventos=eventos.filter(x=>x.id!==t.dataset.delev);renderAdmin();renderEventos();saveEv()}
+  if(t.dataset.delft){fotos=fotos.filter(x=>x.id!==t.dataset.delft);renderAdmin();renderGaleria();saveFt()}
+});
+$('#eAdd').addEventListener('click',()=>{const e={id:uid(),data:$('#eData').value,hora:$('#eHora').value,titulo:$('#eTit').value.trim(),local:$('#eLocal').value.trim(),descricao:$('#eDesc').value.trim()};if(!e.data||!e.titulo){$('#eSt').textContent='Preencha pelo menos data e título.';return}eventos=[...eventos,e];for(const id of ['#eData','#eHora','#eTit','#eLocal','#eDesc'])$(id).value='';renderAdmin();renderEventos();saveEv()});
+$('#gAdd').addEventListener('click',async()=>{const f=$('#gFile').files[0];if(!f){$('#gSt').textContent='Escolha uma foto.';return}if(!assets){$('#gSt').textContent='O envio de fotos não está disponível nesta visualização.';return}$('#gSt').textContent='Enviando foto…';try{const r=await assets.upload(f);fotos=[...fotos,{id:r.id,legenda:$('#gLeg').value.trim()}];$('#gFile').value='';$('#gLeg').value='';renderAdmin();renderGaleria();saveFt()}catch(e){$('#gSt').textContent='Não foi possível enviar a foto.'}});
+$('#cSave').addEventListener('click',()=>{const g=$('#cGrupo').value.trim(),w=$('#cWhats').value.replace(/\D/g,'');if(g&&!/^https:\/\//.test(g)){$('#cSt').textContent='O link do grupo precisa começar com https://';return}config={grupo:g,whats:w};renderContatos();save('site/config',config,'#cSt','Contatos salvos.')});
+$('#aCopy').addEventListener('click',async()=>{const txt=['Nome;Apelido;Cidade;WhatsApp;Experiência;Campeonato'].concat(inscritos.map(p=>[p.nome,p.apelido,p.cidade,p.whats,p.nivel,p.campeonato?'Sim':'Não'].join(';'))).join('\n');try{await navigator.clipboard.writeText(txt);$('#aInscSt').textContent='Lista copiada. Cole numa planilha.'}catch(e){$('#aInscSt').textContent='Não foi possível copiar.'}});
+
+/* ---------- dados ---------- */
+function offline(msg){for(const id of ['#evList','#rkBox','#rkBoxT','#galBox','#apBox']){const el=$(id);if(el.querySelector('.empty')&&/Carregando/.test(el.textContent))el.innerHTML=`<div class="empty">${msg}</div>`}}
+function applySnap(D){const A=k=>(D&&typeof D[k]==='object'&&D[k])||{},arr=v=>Array.isArray(v)?v:[];
+  const r=A('ranking'),t=A('temporada');rk.geral={j:arr(r.jogadores),a:String(r.apuracao||''),upd:r.atualizado||''};rk.temporada={j:arr(t.jogadores),a:String(t.apuracao||''),nome:String(t.nome||'')};
+  tempArq=arr(A('temporadas_arquivo').lista).filter(x=>x&&x.nome);tor=arr(A('torneios').lista).filter(x=>x&&/^[a-z0-9]+$/.test(String(x.id)));
+  eventos=arr(A('eventos').lista);fotos=arr(A('galeria').fotos).filter(f=>f&&/^[A-Za-z0-9_-]+$/.test(String(f.id)));
+  apoio=arr(A('apoiadores').lista).filter(a=>a&&a.nome).map(a=>({...a,logo:/^[A-Za-z0-9_-]+$/.test(String(a.logo||''))?a.logo:''}));renderApoio();
+  const c=A('config');config={grupo:String(c.grupo||''),whats:String(c.whats||'')};
+  renderRanking();renderEventos();renderGaleria();renderContatos();renderInscricao()}
+function watch(path,apply){
+  const timer=setTimeout(()=>offline('Não foi possível carregar agora. Tente abrir a página de novo em instantes.'),10000);
+  db.doc(path).onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(timer);apply(s.exists?s.data():{})},()=>{clearTimeout(timer);offline('Não foi possível carregar estes dados.')});
+}
+(async()=>{
+  try{user=await claude.use('user')}catch(e){user=null}
+  try{db=await claude.use('db')}catch(e){db=null}
+  if(!db){try{const r=await fetch('dados.json',{cache:'no-store'});if(r.ok){applySnap(await r.json());return}}catch(e){}offline('Não foi possível carregar os dados agora. Tente abrir a página de novo em instantes.');return}
+  try{isAdmin=user?!!(await user.canEdit()):false}catch(e){isAdmin=false}
+  try{myId=user?await user.id():null}catch(e){myId=null}
+  try{const c=user?await user.can('data.write'):null;if(c===false)canWrite=false}catch(e){}
+  watch('site/ranking',d=>{rk.geral={j:Array.isArray(d.jogadores)?d.jogadores:[],a:String(d.apuracao||''),upd:d.atualizado||''};if(admSel==='geral')syncAdm();renderRanking();renderAdmin()});
+  watch('site/torneios',d=>{tor=Array.isArray(d.lista)?d.lista.filter(t=>t&&/^[a-z0-9]+$/.test(String(t.id))):[];if(admSel.startsWith('t:'))syncAdm();renderRanking();renderAdmin()});
+  watch('site/temporadas_arquivo',d=>{tempArq=Array.isArray(d.lista)?d.lista.filter(x=>x&&x.nome):[];renderRanking()});
+  watch('site/temporada',d=>{rk.temporada={j:Array.isArray(d.jogadores)?d.jogadores:[],a:String(d.apuracao||''),nome:String(d.nome||'')};if(admSel==='temporada')syncAdm();renderRanking();renderAdmin()});
+  watch('site/eventos',d=>{eventos=Array.isArray(d.lista)?d.lista:[];renderEventos();renderAdmin()});
+  watch('site/apoiadores',d=>{apoio=(Array.isArray(d.lista)?d.lista:[]).filter(a=>a&&a.nome).map(a=>({...a,logo:/^[A-Za-z0-9_-]+$/.test(String(a.logo||''))?a.logo:''}));renderApoio()});
+  watch('site/galeria',d=>{fotos=Array.isArray(d.fotos)?d.fotos.filter(f=>f&&/^[A-Za-z0-9_-]+$/.test(String(f.id))):[];renderGaleria();renderAdmin()});
+  watch('site/config',d=>{config={grupo:String(d.grupo||''),whats:String(d.whats||'')};renderContatos();renderInscricao();renderAdmin()});
+  if(myId)db.doc('inscricoes/'+myId).onSnapshot(s=>{minha=s.exists?s.data():null;renderInscricao()},()=>{});
+  if(isAdmin){
+    $('#admin').style.display='block';$('#navAdmin').hidden=false;
+    try{assets=await claude.use('assets')}catch(e){assets=null}
+    db.collection('inscricoes').onSnapshot(q=>{inscritos=q.docs.map(d=>d.data()).sort((a,b)=>String(a.nome).localeCompare(String(b.nome)));renderAdmin()},()=>{$('#aInscSt').textContent='Não foi possível carregar os inscritos.'});
+    renderAdmin();
+  }
+})();
+}
+</script>
+</body>
+</html>
+
+</body></html>
