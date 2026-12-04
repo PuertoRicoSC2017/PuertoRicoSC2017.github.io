@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -424,7 +423,7 @@ const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
 const uid=()=>Math.random().toString(36).slice(2,10);
 const PTS=[5,3,2,1,0];
 let db=null,user=null,assets=null,isAdmin=false,myId=null,canWrite=true;
-let apoio=[],tor=[],tempArq=[],selTemp=null,selTorAno=null,selTorId=null;
+let evIgn=[],apoio=[],tor=[],tempArq=[],selTemp=null,selTorAno=null,selTorId=null;
 const torAno=x=>String(x.ano||'2026');
 let apuracao='',admSel='geral',rk={geral:{j:[],a:'',upd:''},temporada:{j:[],a:'',nome:''}};
 let ranking=[],eventos=[],fotos=[],config={},inscritos=[],minha=null;
@@ -436,11 +435,13 @@ const fmtPct=p=>pct(p).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFr
 function sorted(list){return list.map((p,i)=>[p,i]).sort((a,b)=>num(b[0].vitorias)-num(a[0].vitorias)||pct(b[0])-pct(a[0])||a[1]-b[1]).map(x=>x[0])}
 const movIcon=m=>m==='sobe'?' <span style="color:#7FD3A0" title="Subiu" aria-label="subiu">▲</span>':m==='desce'?' <span style="color:#F0A07C" title="Desceu" aria-label="desceu">▼</span>':'';
 
+let evPlat=[];
+const todosEv=()=>[...eventos,...evPlat.filter(e=>e&&e.id&&!eventos.some(x=>x.id===e.id)&&!evIgn.includes(String(e.id)))];
 function renderEventos(){
-  const futuros=eventos.filter(e=>(e.data||'')>=hoje()).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+  const futuros=todosEv().filter(e=>(e.data||'')>=hoje()).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
   const box=$('#evList');
   if(!futuros.length){box.innerHTML='<div class="empty">Nenhum encontro marcado ainda. Entre no grupo para saber das próximas datas.</div>';$('#heroNext').textContent='';return}
-  box.innerHTML=futuros.map(e=>{const f=fmtData(e.data);return `<article class="ev"><div class="d"><b>${esc(f.dia)}</b><span>${esc(f.mes)}</span></div><div><h3>${esc(e.titulo||'Encontro')}</h3><p class="meta">${esc([e.hora,e.local].filter(Boolean).join(' · '))}</p>${e.descricao?`<p style="margin-top:6px;white-space:pre-line">${esc(e.descricao)}</p>`:''}</div></article>`}).join('');
+  box.innerHTML=futuros.map(e=>{const f=fmtData(e.data);return `<article class="ev"><div class="d"><b>${esc(f.dia)}</b><span>${esc(f.mes)}</span></div><div><h3>${esc(e.titulo||'Encontro')}</h3><p class="meta">${esc([e.hora,e.local].filter(Boolean).join(' · '))}</p>${e.descricao?`<p style="margin-top:6px;white-space:pre-line">${esc(e.descricao)}</p>`:''}${/^https:\/\//.test(String(e.link||''))?`<div class="btns" style="margin-top:12px"><a class="btn dark small" href="${esc(e.link)}" target="_blank" rel="noopener">Inscrever-se na plataforma</a></div>`:''}</div></article>`}).join('');
   const n=futuros[0],f=fmtData(n.data);
   $('#heroNext').innerHTML=`Próximo encontro: <b>${esc(f.dia)} ${esc(f.mes)}${n.hora?' · '+esc(n.hora):''}</b>${n.local?' · '+esc(n.local):''}`;
 }
@@ -598,6 +599,7 @@ function renderAdmin(){
   const tt=isT?tor.find(x=>'t:'+x.id===admSel):null;
   $('#aMesas').innerHTML=tt&&(tt.mesas||[]).length?'<h3 style="margin-top:18px">Mesas deste torneio</h3>'+tt.mesas.map(normM).sort(sortM).map(m=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span><b>${esc(m.fase==='Final'?'Final':m.fase+' · '+m.mesa)}</b>: ${m.jogadores.map((n,i)=>m.feito?(i+1)+'º '+esc(n):esc(n)).join(', ')}${m.feito?'':' <span class="soft">(sem resultado)</span>'}</span><button class="btn line small" type="button" data-delmesa="${esc(keyM(m))}">Remover</button></div>`).join(''):'';
   $('#aEvList').innerHTML=eventos.length?[...eventos].sort((a,b)=>(a.data||'').localeCompare(b.data||'')).map(e=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span><b>${esc(e.data)}</b> ${esc(e.hora)} · ${esc(e.titulo)} · ${esc(e.local)}</span><button class="btn line small" type="button" data-delev="${esc(e.id)}">Remover</button></div>`).join(''):'<p class="soft">Nenhum encontro cadastrado.</p>';
+  const pl=evPlat.filter(e=>e&&e.id&&!eventos.some(x=>x.id===e.id));if(pl.length)$('#aEvList').innerHTML+='<p class="soft" style="margin-top:12px">Vindos da plataforma (importados uma vez por dia):</p>'+pl.map(e=>{const off=evIgn.includes(String(e.id));return `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span><b>${esc(e.data)}</b> ${esc(e.hora)} · ${esc(e.titulo)} · ${esc(e.local)}${off?' <span class="soft">(oculto)</span>':''}</span><button class="btn line small" type="button" data-ignp="${esc(e.id)}">${off?'Mostrar':'Ocultar'}</button></div>`}).join('');
   $('#aGal').innerHTML=fotos.map(f=>`<div class="card"><img src="${esc(f.id)}.jpg" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px"><p style="margin:8px 0">${esc(f.legenda)}</p><button class="btn line small" type="button" data-delft="${esc(f.id)}">Remover</button></div>`).join('');
   if(document.activeElement!==$('#cGrupo'))$('#cGrupo').value=config.grupo||'';
   if(document.activeElement!==$('#cWhats'))$('#cWhats').value=config.whats||'';
@@ -611,7 +613,7 @@ let fimArm=false,fimTm;
 $('#aFimTemp').addEventListener('click',async()=>{const b=$('#aFimTemp'),cur=rk.temporada,nome=cur.nome||'2027',prox=/^\d{4}$/.test(nome)?String(+nome+1):nome+' (nova)';if(!fimArm){fimArm=true;b.textContent='Clique de novo para confirmar';$('#aRankSt').textContent=`A temporada ${nome} será guardada no histórico (continua visível no site) e a temporada ${prox} começa vazia. Clique de novo para confirmar.`;clearTimeout(fimTm);fimTm=setTimeout(()=>{fimArm=false;b.textContent='Encerrar temporada e começar a próxima'},6000);return}fimArm=false;clearTimeout(fimTm);b.textContent='Encerrar temporada e começar a próxima';const lista=[...tempArq.filter(x=>String(x.nome)!==nome),{nome,jogadores:cur.j,apuracao:cur.a}];$('#aRankSt').textContent='Guardando…';try{await db.doc('site/temporadas_arquivo').set({lista});await db.doc('site/temporada').set({nome:prox,jogadores:[],apuracao:'',atualizado:new Date().toISOString()});selTemp=null;$('#aRankSt').textContent=`Temporada ${nome} guardada. A temporada ${prox} começou.`}catch(e){$('#aRankSt').textContent='Não foi possível encerrar a temporada. Tente de novo.'}});
 let delArm=null,delTm;
 $('#aDelTor').addEventListener('click',()=>{if(!admSel.startsWith('t:'))return;const id=admSel.slice(2),t=tor.find(x=>x.id===id),b=$('#aDelTor');if(!t)return;if(delArm!==id){delArm=id;b.textContent='Clique de novo para confirmar';$('#aRankSt').textContent='Excluir '+t.nome+'? As mesas e o ranking deste torneio serão apagados. Clique de novo no botão para confirmar.';clearTimeout(delTm);delTm=setTimeout(()=>{delArm=null;b.textContent='Excluir este torneio'},6000);return}delArm=null;clearTimeout(delTm);b.textContent='Excluir este torneio';tor=tor.filter(x=>x.id!==id);admSel='temporada';syncAdm();renderAdmin();renderRanking();save('site/torneios',{lista:tor},'#aRankSt',t.nome+' excluído.')});
-const saveEv=()=>save('site/eventos',{lista:eventos},'#eSt','Encontros salvos.');
+const saveEv=()=>save('site/eventos',{lista:eventos,ignorados:evIgn},'#eSt','Encontros salvos.');
 const saveFt=()=>save('site/galeria',{fotos},'#gSt','Galeria salva.');
 const saveAp=msg=>save('site/apoiadores',{lista:apoio},'#apSt',msg);
 $('#apAdd').addEventListener('click',async()=>{const nome=$('#apNome').value.trim(),link=$('#apLink').value.trim(),desc=$('#apDesc').value.trim(),f=$('#apLogo').files[0];if(!nome){$('#apSt').textContent='Preencha o nome da marca.';return}if(link&&!okLink(link)){$('#apSt').textContent='O link precisa começar com https://';return}let logo='';if(f){if(!assets){$('#apSt').textContent='O envio de imagens não está disponível nesta visualização.';return}$('#apSt').textContent='Enviando o logo…';try{logo=(await assets.upload(f)).id}catch(e){$('#apSt').textContent='Não foi possível enviar o logo.';return}}apoio=[...apoio,{id:uid(),nome,link,desc,logo}];for(const i of ['#apNome','#apLink','#apDesc','#apLogo'])$(i).value='';renderApoio();saveAp(nome+' adicionado.')});
@@ -636,7 +638,8 @@ document.addEventListener('click',e=>{
   if(t.dataset.addrk){const p=inscritos[num(t.dataset.addrk)];if(!p)return;const nome=p.apelido||p.nome;if(ranking.some(r=>r.nome===nome)){$('#aInscSt').textContent=nome+' já está no ranking.';return}ranking=[...ranking,{id:uid(),nome,pontos:0,partidas:0,vitorias:0}];renderAdmin();saveRank(nome+' entrou no ranking.')}
   if(t.dataset.delmesa&&admSel.startsWith('t:')){const id=admSel.slice(2),ms=t.dataset.delmesa;tor=tor.map(x=>x.id===id?{...x,mesas:(x.mesas||[]).map(normM).filter(y=>keyM(y)!==ms)}:x);renderAdmin();renderRanking();saveRank(ms.replace('|',' · ').replace('Final · ','')+' removida.')}
   if(t.dataset.delap){apoio=apoio.filter(x=>x.id!==t.dataset.delap);renderApoio();saveAp('Apoiador removido.')}
-  if(t.dataset.delev){eventos=eventos.filter(x=>x.id!==t.dataset.delev);renderAdmin();renderEventos();saveEv()}
+  if(t.dataset.ignp){const id=t.dataset.ignp;evIgn=evIgn.includes(id)?evIgn.filter(x=>x!==id):[...evIgn,id];renderAdmin();renderEventos();saveEv()}
+  if(t.dataset.delev){if(/^plat-/.test(t.dataset.delev)&&!evIgn.includes(t.dataset.delev))evIgn=[...evIgn,t.dataset.delev];eventos=eventos.filter(x=>x.id!==t.dataset.delev);renderAdmin();renderEventos();saveEv()}
   if(t.dataset.delft){fotos=fotos.filter(x=>x.id!==t.dataset.delft);renderAdmin();renderGaleria();saveFt()}
 });
 $('#eAdd').addEventListener('click',()=>{const e={id:uid(),data:$('#eData').value,hora:$('#eHora').value,titulo:$('#eTit').value.trim(),local:$('#eLocal').value.trim(),descricao:$('#eDesc').value.trim()};if(!e.data||!e.titulo){$('#eSt').textContent='Preencha pelo menos data e título.';return}eventos=[...eventos,e];for(const id of ['#eData','#eHora','#eTit','#eLocal','#eDesc'])$(id).value='';renderAdmin();renderEventos();saveEv()});
@@ -649,7 +652,7 @@ function offline(msg){for(const id of ['#evList','#rkBox','#rkBoxT','#galBox','#
 function applySnap(D){const A=k=>(D&&typeof D[k]==='object'&&D[k])||{},arr=v=>Array.isArray(v)?v:[];
   const r=A('ranking'),t=A('temporada');rk.geral={j:arr(r.jogadores),a:String(r.apuracao||''),upd:r.atualizado||''};rk.temporada={j:arr(t.jogadores),a:String(t.apuracao||''),nome:String(t.nome||'')};
   tempArq=arr(A('temporadas_arquivo').lista).filter(x=>x&&x.nome);tor=arr(A('torneios').lista).filter(x=>x&&/^[a-z0-9]+$/.test(String(x.id)));
-  eventos=arr(A('eventos').lista);fotos=arr(A('galeria').fotos).filter(f=>f&&/^[A-Za-z0-9_-]+$/.test(String(f.id)));
+  eventos=arr(A('eventos').lista);evIgn=arr(A('eventos').ignorados).map(String);fotos=arr(A('galeria').fotos).filter(f=>f&&/^[A-Za-z0-9_-]+$/.test(String(f.id)));
   apoio=arr(A('apoiadores').lista).filter(a=>a&&a.nome).map(a=>({...a,logo:/^[A-Za-z0-9_-]+$/.test(String(a.logo||''))?a.logo:''}));renderApoio();
   const c=A('config');config={grupo:String(c.grupo||''),whats:String(c.whats||'')};
   renderRanking();renderEventos();renderGaleria();renderContatos();renderInscricao()}
@@ -657,6 +660,7 @@ function watch(path,apply){
   const timer=setTimeout(()=>offline('Não foi possível carregar agora. Tente abrir a página de novo em instantes.'),10000);
   db.doc(path).onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(timer);apply(s.exists?s.data():{})},()=>{clearTimeout(timer);offline('Não foi possível carregar estes dados.')});
 }
+fetch('plataforma.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.eventos)){evPlat=d.eventos.filter(e=>e&&/^plat-\d+$/.test(String(e.id)));renderEventos();renderAdmin()}}).catch(()=>{});
 (async()=>{
   try{user=await claude.use('user')}catch(e){user=null}
   try{db=await claude.use('db')}catch(e){db=null}
@@ -668,7 +672,7 @@ function watch(path,apply){
   watch('site/torneios',d=>{tor=Array.isArray(d.lista)?d.lista.filter(t=>t&&/^[a-z0-9]+$/.test(String(t.id))):[];if(admSel.startsWith('t:'))syncAdm();renderRanking();renderAdmin()});
   watch('site/temporadas_arquivo',d=>{tempArq=Array.isArray(d.lista)?d.lista.filter(x=>x&&x.nome):[];renderRanking()});
   watch('site/temporada',d=>{rk.temporada={j:Array.isArray(d.jogadores)?d.jogadores:[],a:String(d.apuracao||''),nome:String(d.nome||'')};if(admSel==='temporada')syncAdm();renderRanking();renderAdmin()});
-  watch('site/eventos',d=>{eventos=Array.isArray(d.lista)?d.lista:[];renderEventos();renderAdmin()});
+  watch('site/eventos',d=>{eventos=Array.isArray(d.lista)?d.lista:[];evIgn=Array.isArray(d.ignorados)?d.ignorados.map(String):[];renderEventos();renderAdmin()});
   watch('site/apoiadores',d=>{apoio=(Array.isArray(d.lista)?d.lista:[]).filter(a=>a&&a.nome).map(a=>({...a,logo:/^[A-Za-z0-9_-]+$/.test(String(a.logo||''))?a.logo:''}));renderApoio()});
   watch('site/galeria',d=>{fotos=Array.isArray(d.fotos)?d.fotos.filter(f=>f&&/^[A-Za-z0-9_-]+$/.test(String(f.id))):[];renderGaleria();renderAdmin()});
   watch('site/config',d=>{config={grupo:String(d.grupo||''),whats:String(d.whats||'')};renderContatos();renderInscricao();renderAdmin()});
@@ -684,5 +688,3 @@ function watch(path,apply){
 </script>
 </body>
 </html>
-
-</body></html>
